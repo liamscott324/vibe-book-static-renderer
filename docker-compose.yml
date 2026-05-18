@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  brightlearn-renderer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: brightlearn-renderer
+    ports:
+      - "8080:8080"  # Nginx web server
+    volumes:
+      # Mount batch-process folder for input
+      - ./batch-process:/app/batch-process
+      # Mount rendered folder for output
+      - ./rendered:/app/rendered
+      # Mount logs folder
+      - ./logs:/app/logs
+      # Mount .env for configuration
+      - ./.env:/app/.env:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
