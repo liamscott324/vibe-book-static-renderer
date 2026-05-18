@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.book_title }} - BrightLearn Books{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+    <a href="{{ home_url }}">Home</a> &gt; <span>{{ book.book_title }}</span>
+</nav>
+
+<article class="book-detail">
+    <div class="book-header">
+        {% if book.cover_image_url %}
+        <div class="book-cover-large">
+            <img src="{{ book.cover_image_url }}" alt="{{ book.book_title }}" onerror="this.style.display='none'">
+        </div>
+        {% endif %}
+        
+        <div class="book-meta">
+            <h1>{{ book.book_title }}</h1>
+            
+            {% if book.author %}
+            <p class="author">
+                by <strong>{{ book.author.name }}</strong>
+                {% if book.author.profile_url %}
+                <a href="{{ book.author.profile_url }}" target="_blank" class="author-link">View Profile</a>
+                {% endif %}
+            </p>
+            {% endif %}
+            
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="en">🇬🇧 English</button>
+                <button class="lang-btn" data-lang="es">🇪🇸 Spanish</button>
+                <button class="lang-btn" data-lang="fr">🇫🇷 French</button>
+                <button class="lang-btn" data-lang="de">🇩🇪 German</button>
+            </div>
+            
+            <div class="book-stats-panel">
+                <div class="stat">
+                    <span class="stat-value">{{ book.statistics.chapters }}</span>
+                    <span class="stat-label">Chapters</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">{{ book.statistics.sections }}</span>
+                    <span class="stat-label">Sections</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">{{ book.statistics.reads }}</span>
+                    <span class="stat-label">Reads</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">{{ book.statistics.downloads }}</span>
+                    <span class="stat-label">Downloads</span>
+                </div>
+            </div>
+            
+            <div class="book-actions">
+                {% if book.start_reading_url %}
+                <a href="{{ book.start_reading_url }}" target="_blank" class="btn btn-primary">Start Reading on BrightLearn</a>
+                {% endif %}
+                {% if book.pdf_download_url %}
+                <a href="{{ book.pdf_download_url }}" target="_blank" class="btn btn-secondary">Download PDF</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="book-description" id="book-description">
+        <h2>About This Book</h2>
+        <div class="description-text" data-lang="en">{{ book.description }}</div>
+        {% if translations %}
+        <div class="description-text" data-lang="es" style="display:none;">{{ translations.es }}</div>
+        <div class="description-text" data-lang="fr" style="display:none;">{{ translations.fr }}</div>
+        <div class="description-text" data-lang="de" style="display:none;">{{ translations.de }}</div>
+        {% endif %}
+        {% if not translation_success %}
+        <!-- Translation failed, using English fallback -->
+        {% endif %}
+    </div>
+    
+    <div class="table-of-contents">
+        <h2>Table of Contents</h2>
+        {% for chapter in book.table_of_contents %}
+        <div class="chapter-item">
+            <h3 class="chapter-title">
+                <a href="{{ chapter.slug }}/index.html">
+                    Chapter {{ chapter.chapter_number }}: {{ chapter.chapter_title }}
+                </a>
+            </h3>
+            <ul class="section-list">
+                {% for section in chapter.sections %}
+                <li>
+                    <a href="{{ chapter.slug }}/{{ section.slug }}.html">{{ section.title }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+    
+    {% if book.related_books %}
+    <div class="related-books">
+        <h2>Related Books</h2>
+        <div class="related-grid">
+            {% for related in book.related_books %}
+            <div class="related-card">
+                {% if related.cover_image_url %}
+                <img src="{{ related.cover_image_url }}" alt="{{ related.title }}" onerror="this.style.display='none'">
+                {% endif %}
+                <h4><a href="{{ related.url }}" target="_blank">{{ related.title }}</a></h4>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    
+    <div class="book-footer">
+        <p><a href="{{ book.url }}" target="_blank">View original on BrightLearn.AI</a></p>
+    </div>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ assets_path }}/js/app.js"></script>
+{% endblock %}

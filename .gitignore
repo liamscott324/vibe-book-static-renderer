@@ -216,3 +216,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-specific
+logs/*.log
+logs/translation_cache.json
+rendered/*/
+!rendered/.gitkeep
+!batch-process/.gitkeep
+!logs/.gitkeep
+
+.env

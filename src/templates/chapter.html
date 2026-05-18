@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ chapter.chapter_title }} - {{ book.book_title }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+    <a href="{{ home_url }}">Home</a> &gt; 
+    <a href="{{ book_url }}">{{ book.book_title }}</a> &gt; 
+    <span>Chapter {{ chapter.chapter_number }}</span>
+</nav>
+
+<article class="chapter-detail">
+    <header class="chapter-header">
+        <h1>Chapter {{ chapter.chapter_number }}: {{ chapter.chapter_title }}</h1>
+        <p class="parent-book">From: <a href="{{ book_url }}">{{ book.book_title }}</a></p>
+    </header>
+    
+    <div class="sections-list">
+        <h2>Sections in This Chapter</h2>
+        <ol class="section-items">
+            {% for section in chapter.sections %}
+            <li>
+                <a href="{{ section.slug }}.html">{{ section.title }}</a>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+    
+    <nav class="chapter-navigation">
+        {% if prev_chapter %}
+        <a href="../{{ prev_chapter.slug }}/index.html" class="btn btn-secondary">← Previous Chapter</a>
+        {% else %}
+        <span class="btn btn-disabled">← Previous Chapter</span>
+        {% endif %}
+        
+        <a href="{{ book_url }}" class="btn btn-outline">Back to Book</a>
+        
+        {% if next_chapter %}
+        <a href="../{{ next_chapter.slug }}/index.html" class="btn btn-secondary">Next Chapter →</a>
+        {% else %}
+        <span class="btn btn-disabled">Next Chapter →</span>
+        {% endif %}
+    </nav>
+</article>
+{% endblock %}

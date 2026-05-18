@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} - {{ book.book_title }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+    <a href="{{ home_url }}">Home</a> &gt; 
+    <a href="{{ book_url }}">{{ book.book_title }}</a> &gt; 
+    <a href="{{ chapter_url }}">Chapter {{ chapter.chapter_number }}</a> &gt; 
+    <span>{{ section.title }}</span>
+</nav>
+
+<article class="section-detail">
+    <header class="section-header">
+        <h1>{{ section.title }}</h1>
+        <p class="section-meta">
+            Chapter {{ chapter.chapter_number }}: {{ chapter.chapter_title }}<br>
+            From: <a href="{{ book_url }}">{{ book.book_title }}</a>
+        </p>
+    </header>
+    
+    <div class="section-content">
+        <div class="notice">
+            <p><strong>Note:</strong> This is a generated navigation page for this section.</p>
+            <p>Full content is available on BrightLearn.AI:</p>
+            <p><a href="{{ section.url }}" target="_blank" class="btn btn-primary">Read Full Section on BrightLearn.AI</a></p>
+        </div>
+    </div>
+    
+    <nav class="section-navigation">
+        {% if prev_section %}
+        <a href="{{ prev_section.slug }}.html" class="btn btn-secondary">← Previous Section</a>
+        {% else %}
+        <span class="btn btn-disabled">← Previous Section</span>
+        {% endif %}
+        
+        <a href="{{ chapter_url }}" class="btn btn-outline">Back to Chapter</a>
+        
+        {% if next_section %}
+        <a href="{{ next_section.slug }}.html" class="btn btn-secondary">Next Section →</a>
+        {% else %}
+        <span class="btn btn-disabled">Next Section →</span>
+        {% endif %}
+    </nav>
+</article>
+{% endblock %}

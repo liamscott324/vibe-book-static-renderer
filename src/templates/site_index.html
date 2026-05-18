@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}BrightLearn Books - Home{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>BrightLearn Books Collection</h1>
+    <p class="subtitle">{{ total_books }} educational books available</p>
+</div>
+
+<div class="books-grid">
+    {% for book in books %}
+    <div class="book-card">
+        {% if book.cover_image_url %}
+        <div class="book-cover">
+            <img src="{{ book.cover_image_url }}" alt="{{ book.book_title }}" onerror="this.style.display='none'">
+        </div>
+        {% endif %}
+        
+        <div class="book-info">
+            <h2 class="book-title">
+                <a href="books/{{ book.slug }}/index.html">{{ book.book_title }}</a>
+            </h2>
+            
+            {% if book.author %}
+            <p class="book-author">by {{ book.author.name }}</p>
+            {% endif %}
+            
+            <div class="book-stats">
+                <span>📚 {{ book.statistics.chapters }} chapters</span>
+                <span>📄 {{ book.statistics.sections }} sections</span>
+            </div>
+            
+            <p class="book-excerpt">{{ book.description[:150] }}{% if book.description|length > 150 %}...{% endif %}</p>
+            
+            <a href="books/{{ book.slug }}/index.html" class="btn btn-primary">Read More</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
